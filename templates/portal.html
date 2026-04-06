@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Network Sign-In</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Guest Wi-Fi Access</h1>
+      <p class="subtitle">Enter your details to connect to the network.</p>
+
+      <form method="post" action="{{ url_for('portal_submit') }}">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+
+        <label for="access_code">Access code</label>
+        <input id="access_code" name="access_code" type="text" required />
+
+        <button type="submit">Connect</button>
+      </form>
+
+      <small>By continuing, you agree to the acceptable use policy and session logging.</small>
+    </main>
+  </body>
+</html>
